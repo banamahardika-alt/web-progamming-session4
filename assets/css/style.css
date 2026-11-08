@@ -4,7 +4,9 @@
    ========================================================= */
 
 /* ---------- Modul 3A: Dasar Body ---------- */
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -221,7 +223,9 @@ th {
     margin-top: 0;
 }
 
-.form-group { margin-bottom: 18px; }
+.form-group {
+    margin-bottom: 18px;
+}
 
 .login-card label {
     display: block;
@@ -268,79 +272,179 @@ th {
 
 /*---------- CRUD ----------*/
 .crud-toolbar {
- display: flex;
- justify-content: space-between;
- align-items: center;
- gap: 16px;
- margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
 }
+
 .crud-toolbar input {
- width: min(100%, 360px);
- padding: 10px 12px;
+    width: min(100%, 360px);
+    padding: 10px 12px;
 }
-.data-table td.actions {
- vertical-align: middle;
-}
-.actions {
- display: flex;
- flex-wrap: wrap;
- gap: 8px;
- align-items: center;
-}
+
 .actions a {
- color: #2563eb;
- text-decoration: none;
- font-weight: 500;
- line-height: 1.4;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+    line-height: 1.4;
 }
+
 .actions a:hover {
- text-decoration: underline;
+    text-decoration: underline;
 }
+
 .delete-form {
- display: inline-flex;
- margin: 0;
+    display: inline-flex;
+    margin: 0;
 }
+
 .btn-delete {
- display: inline-block;
- background-color: #fee2e2;
- color: #b91c1c;
- border: 1px solid #fca5a5;
- padding: 6px 12px;
- border-radius: 4px;
- font-size: 0.9rem;
- line-height: 1.4;
- cursor: pointer;
+    display: inline-block;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    cursor: pointer;
 }
+
 .btn-delete:hover {
- background-color: #fecaca;
+    background-color: #fecaca;
 }
+
 .crud-form {
- width: 100%;
- max-width: 650px;
- margin: 24px auto;
- padding: 24px;
- border: 1px solid #cccccc;
- background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    margin: 24px auto;
+    padding: 24px;
+    border: 1px solid #cccccc;
+    background: #ffffff;
 }
+
 .crud-form input {
- width: 100%;
- padding: 10px 12px;
- box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
 }
+
 .form-error {
- display: block;
- min-height: 18px;
- margin: 4px 0 10px;
+    display: block;
+    min-height: 18px;
+    margin: 4px 0 10px;
 }
+
 .is-invalid {
- border: 2px solid #b91c1c;
+    border: 2px solid #b91c1c;
 }
+
 @media (max-width: 768px) {
- .crud-toolbar {
- flex-direction: column;
- align-items: stretch;
- }
- .crud-toolbar input {
- width: 100%;
- }
+    .crud-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .crud-toolbar input {
+        width: 100%;
+    }
+}
+
+/* ---------- CSS Tabel Media -------------- */
+.table-scroll {
+    overflow-x: auto;
+}
+
+.table-photo {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.table-audio {
+    width: 210px;
+}
+
+.media-preview-box {
+    margin: 10px 0 18px;
+    padding: 12px;
+    border: 1px dashed #999;
+    border-radius: 8px;
+}
+
+.media-preview-image {
+    display: block;
+    width: 180px;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.media-preview-audio {
+    display: block;
+    width: min(100%, 420px);
+    margin-top: 8px;
+}
+
+.current-media {
+    margin: 8px 0 14px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.file-hint {
+    display: block;
+    margin-top: 4px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #077bef;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+/* ---------- Perataan vertikal tabel CRUD Media (FIX FINAL) ---------- */
+.data-table tbody td {
+    vertical-align: middle !important;
+}
+
+.actions a,
+.actions .media-delete-form {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.actions .media-delete-form:last-child {
+    margin-right: 0;
+}
+
+.actions .btn-delete {
+    margin: 0;
+    padding: 4px 10px;
+}
+
+/* ---------- tombol batal di form edit/tambah ---------- */
+.btn-batal {
+    display: inline-block;
+    background-color: #b91c1c;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    cursor: pointer;
+
 }
