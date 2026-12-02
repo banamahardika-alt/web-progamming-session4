@@ -42,6 +42,17 @@ $result = $conn->query($sql);
             <p class="message">Data berhasil ditambahkan.</p>
         <?php endif; ?>
 
+        <div style="margin-bottom: 12px;">
+    <input 
+        type="search" 
+        id="searchInput" 
+        placeholder="Cari NIM, nama, atau jurusan..." 
+        autocomplete="off"
+        style="padding: 8px; width: 300px;"
+    >
+</div>
+<p id="statusSearch"></p>
+
         <table class="data-table">
             <caption>Data Mahasiswa dari MySQL</caption>
             <thead>
@@ -54,17 +65,22 @@ $result = $conn->query($sql);
                 </tr>
             </thead>
             <tbody>
-                <?php $no = 1; ?>
-                <?php while ($row = $result->fetch_assoc()): ?>
-                <tr>
-                    <td><?= $no++; ?></td>
-                    <td><?= htmlspecialchars($row["nim"]); ?></td>
-                    <td><?= htmlspecialchars($row["nama"]); ?></td>
-                    <td><?= htmlspecialchars($row["program_studi"]); ?></td>
-                    <td><?= htmlspecialchars($row["email"]); ?></td>
-                </tr>
-                <?php endwhile; ?>
-            </tbody>
+               <table>
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Program Studi</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody id="mahasiswaResult">
+        <tr>
+            <td colspan="5">Memuat Data...</td>
+        </tr>
+    </tbody>
+</table>
         </table>
     </section>
 </main>
@@ -72,6 +88,8 @@ $result = $conn->query($sql);
 <footer>
     <p>Web Programming 1</p>
 </footer>
+
+<script src="../assets/js/ajax_mahasiswa.js"></script>
 
 </body>
 </html>
